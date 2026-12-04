@@ -1,0 +1,888 @@
+{
+  "horizonte_decisao": "D+2 pre-ONS (decidido na noite de T-2, ~19h antes do DESSEM/CMO de T)",
+  "submercado_alvo": "SE (Sudeste/Centro-Oeste, referencia de liquidez do SIN)",
+  "escolhas_congeladas_em_2025": {
+    "modelo": "ml_completo_gbm",
+    "tau_rs_mwh": 12.0
+  },
+  "efeito_feriados_regionais_carga_d2": {
+    "2025_2026_todos": {
+      "n_horas": 16824,
+      "mae_base_mw": 1614.2,
+      "mae_com_feriado_regional_mw": 1594.1,
+      "ganho_pct": 1.25
+    },
+    "2025_2026_dias_feriado_regional": {
+      "n_horas": 1272,
+      "mae_base_mw": 701.5,
+      "mae_com_feriado_regional_mw": 667.2,
+      "ganho_pct": 4.89
+    },
+    "2025_2026_recesso_fim_ano": {
+      "n_horas": 288,
+      "mae_base_mw": 3785.4,
+      "mae_com_feriado_regional_mw": 3418.0,
+      "ganho_pct": 9.7
+    },
+    "2026_validacao_todos": {
+      "n_horas": 8064,
+      "mae_base_mw": 1730.7,
+      "mae_com_feriado_regional_mw": 1696.3,
+      "ganho_pct": 1.98
+    },
+    "2026_dias_feriado_regional": {
+      "n_horas": 576,
+      "mae_base_mw": 791.7,
+      "mae_com_feriado_regional_mw": 738.2,
+      "ganho_pct": 6.76
+    }
+  },
+  "ablacao_mae_pld": {
+    "selecao_2025": {
+      "persistencia": {
+        "mae_rs_mwh": 35.76,
+        "vies_rs_mwh": -0.53,
+        "ganho_vs_regua_sazonal_pct": -26.0
+      },
+      "regua_sazonal": {
+        "mae_rs_mwh": 28.37,
+        "vies_rs_mwh": -4.12,
+        "ganho_vs_regua_sazonal_pct": 0.0
+      },
+      "ml_preco_cal_gbm": {
+        "mae_rs_mwh": 43.5,
+        "vies_rs_mwh": -31.99,
+        "ganho_vs_regua_sazonal_pct": -53.3
+      },
+      "ml_carga_renov_gbm": {
+        "mae_rs_mwh": 38.47,
+        "vies_rs_mwh": -21.51,
+        "ganho_vs_regua_sazonal_pct": -35.6
+      },
+      "ml_completo_gbm": {
+        "mae_rs_mwh": 37.73,
+        "vies_rs_mwh": -21.66,
+        "ganho_vs_regua_sazonal_pct": -33.0
+      }
+    },
+    "validacao_2026_todos": {
+      "persistencia": {
+        "mae_rs_mwh": 35.29,
+        "vies_rs_mwh": -0.66,
+        "ganho_vs_regua_sazonal_pct": 0.2
+      },
+      "regua_sazonal": {
+        "mae_rs_mwh": 35.38,
+        "vies_rs_mwh": -9.27,
+        "ganho_vs_regua_sazonal_pct": 0.0
+      },
+      "ml_preco_cal_gbm": {
+        "mae_rs_mwh": 34.45,
+        "vies_rs_mwh": -15.22,
+        "ganho_vs_regua_sazonal_pct": 2.6
+      },
+      "ml_carga_renov_gbm": {
+        "mae_rs_mwh": 33.55,
+        "vies_rs_mwh": -12.76,
+        "ganho_vs_regua_sazonal_pct": 5.2
+      },
+      "ml_completo_gbm": {
+        "mae_rs_mwh": 35.1,
+        "vies_rs_mwh": -21.58,
+        "ganho_vs_regua_sazonal_pct": 0.8
+      }
+    },
+    "validacao_2026_fora_do_piso": {
+      "persistencia": {
+        "mae_rs_mwh": 39.45,
+        "vies_rs_mwh": -0.74,
+        "ganho_vs_regua_sazonal_pct": 0.2
+      },
+      "regua_sazonal": {
+        "mae_rs_mwh": 39.55,
+        "vies_rs_mwh": -10.36,
+        "ganho_vs_regua_sazonal_pct": 0.0
+      },
+      "ml_preco_cal_gbm": {
+        "mae_rs_mwh": 38.51,
+        "vies_rs_mwh": -17.02,
+        "ganho_vs_regua_sazonal_pct": 2.6
+      },
+      "ml_carga_renov_gbm": {
+        "mae_rs_mwh": 37.5,
+        "vies_rs_mwh": -14.26,
+        "ganho_vs_regua_sazonal_pct": 5.2
+      },
+      "ml_completo_gbm": {
+        "mae_rs_mwh": 39.24,
+        "vies_rs_mwh": -24.13,
+        "ganho_vs_regua_sazonal_pct": 0.8
+      }
+    },
+    "pos_projeto_nov_dez_2026": {
+      "persistencia": {
+        "mae_rs_mwh": 58.37,
+        "vies_rs_mwh": -0.0,
+        "ganho_vs_regua_sazonal_pct": 2.2
+      },
+      "regua_sazonal": {
+        "mae_rs_mwh": 59.67,
+        "vies_rs_mwh": 1.44,
+        "ganho_vs_regua_sazonal_pct": 0.0
+      },
+      "ml_preco_cal_gbm": {
+        "mae_rs_mwh": 51.55,
+        "vies_rs_mwh": -19.81,
+        "ganho_vs_regua_sazonal_pct": 13.6
+      },
+      "ml_carga_renov_gbm": {
+        "mae_rs_mwh": 47.95,
+        "vies_rs_mwh": -16.48,
+        "ganho_vs_regua_sazonal_pct": 19.6
+      },
+      "ml_completo_gbm": {
+        "mae_rs_mwh": 49.5,
+        "vies_rs_mwh": -21.25,
+        "ganho_vs_regua_sazonal_pct": 17.0
+      }
+    }
+  },
+  "testes_bootstrap_2026": [
+    {
+      "comparacao": "ml_completo_gbm - persistencia",
+      "dif_mae": -0.18,
+      "ic95": [
+        -3.47,
+        3.11
+      ]
+    },
+    {
+      "comparacao": "ml_completo_gbm - regua_sazonal",
+      "dif_mae": -0.32,
+      "ic95": [
+        -5.31,
+        4.47
+      ]
+    },
+    {
+      "comparacao": "ml_completo_gbm - ml_preco_cal_gbm",
+      "dif_mae": -0.06,
+      "ic95": [
+        -3.41,
+        3.54
+      ]
+    },
+    {
+      "comparacao": "ml_completo_gbm - ml_carga_renov_gbm",
+      "dif_mae": 1.21,
+      "ic95": [
+        -1.23,
+        4.0
+      ]
+    },
+    {
+      "comparacao": "ml_completo_gbm - regua_sazonal",
+      "dif_mae": -1.16,
+      "ic95": [
+        -6.49,
+        3.84
+      ]
+    },
+    {
+      "comparacao": "ml_completo_gbm - ml_carga_renov_gbm",
+      "dif_mae": 1.24,
+      "ic95": [
+        -1.3,
+        3.98
+      ]
+    }
+  ],
+  "comparacao_feriados_2026_spot": {
+    "1_ml_base_sem_filtro": {
+      "dias_totais": 294,
+      "dias_operados": 201,
+      "pct_dias_operados": 68.4,
+      "compras": 42,
+      "vendas": 159,
+      "acerto_direcional_pct": 70.6,
+      "ganho_medio_por_trade_rs_mwh": 24.41,
+      "ganho_acumulado_rs_mwh": 4906.6,
+      "payoff_ratio": 1.47,
+      "sharpe_anualizado": 6.44,
+      "max_drawdown_rs_mwh": 284.5
+    },
+    "2_ml_feriado_regional_sem_filtro": {
+      "dias_totais": 294,
+      "dias_operados": 200,
+      "pct_dias_operados": 68.0,
+      "compras": 39,
+      "vendas": 161,
+      "acerto_direcional_pct": 70.5,
+      "ganho_medio_por_trade_rs_mwh": 23.78,
+      "ganho_acumulado_rs_mwh": 4756.1,
+      "payoff_ratio": 1.44,
+      "sharpe_anualizado": 6.26,
+      "max_drawdown_rs_mwh": 284.5
+    },
+    "3_ml_base_com_filtro_notrade": {
+      "dias_totais": 294,
+      "dias_operados": 189,
+      "pct_dias_operados": 64.3,
+      "compras": 40,
+      "vendas": 149,
+      "acerto_direcional_pct": 69.8,
+      "ganho_medio_por_trade_rs_mwh": 22.46,
+      "ganho_acumulado_rs_mwh": 4244.6,
+      "payoff_ratio": 1.43,
+      "sharpe_anualizado": 6.02,
+      "max_drawdown_rs_mwh": 284.5
+    },
+    "4_ml_feriado_regional_com_filtro_notrade": {
+      "dias_totais": 294,
+      "dias_operados": 187,
+      "pct_dias_operados": 63.6,
+      "compras": 35,
+      "vendas": 152,
+      "acerto_direcional_pct": 69.5,
+      "ganho_medio_por_trade_rs_mwh": 22.07,
+      "ganho_acumulado_rs_mwh": 4127.4,
+      "payoff_ratio": 1.42,
+      "sharpe_anualizado": 5.87,
+      "max_drawdown_rs_mwh": 284.5
+    },
+    "5_ml_feriado_regional_com_filtro_amplo": {
+      "dias_totais": 294,
+      "dias_operados": 186,
+      "pct_dias_operados": 63.3,
+      "compras": 35,
+      "vendas": 151,
+      "acerto_direcional_pct": 69.4,
+      "ganho_medio_por_trade_rs_mwh": 22.11,
+      "ganho_acumulado_rs_mwh": 4113.2,
+      "payoff_ratio": 1.43,
+      "sharpe_anualizado": 5.85,
+      "max_drawdown_rs_mwh": 284.5
+    }
+  },
+  "comparacao_feriados_2026_alpha_mesa": {
+    "1_ml_base_sem_filtro": {
+      "dias_totais": 294,
+      "dias_operados": 138,
+      "pct_dias_operados": 46.9,
+      "compras": 44,
+      "vendas": 94,
+      "acerto_direcional_pct": 64.5,
+      "ganho_medio_por_trade_rs_mwh": 22.97,
+      "ganho_acumulado_rs_mwh": 3170.2,
+      "payoff_ratio": 1.59,
+      "sharpe_anualizado": 4.1,
+      "max_drawdown_rs_mwh": 325.2
+    },
+    "2_ml_feriado_regional_sem_filtro": {
+      "dias_totais": 294,
+      "dias_operados": 140,
+      "pct_dias_operados": 47.6,
+      "compras": 45,
+      "vendas": 95,
+      "acerto_direcional_pct": 65.0,
+      "ganho_medio_por_trade_rs_mwh": 22.55,
+      "ganho_acumulado_rs_mwh": 3156.4,
+      "payoff_ratio": 1.46,
+      "sharpe_anualizado": 4.01,
+      "max_drawdown_rs_mwh": 334.9
+    },
+    "3_ml_base_com_filtro_notrade": {
+      "dias_totais": 294,
+      "dias_operados": 126,
+      "pct_dias_operados": 42.9,
+      "compras": 38,
+      "vendas": 88,
+      "acerto_direcional_pct": 61.9,
+      "ganho_medio_por_trade_rs_mwh": 19.36,
+      "ganho_acumulado_rs_mwh": 2439.7,
+      "payoff_ratio": 1.56,
+      "sharpe_anualizado": 3.36,
+      "max_drawdown_rs_mwh": 325.2
+    },
+    "4_ml_feriado_regional_com_filtro_notrade": {
+      "dias_totais": 294,
+      "dias_operados": 127,
+      "pct_dias_operados": 43.2,
+      "compras": 38,
+      "vendas": 89,
+      "acerto_direcional_pct": 63.0,
+      "ganho_medio_por_trade_rs_mwh": 19.32,
+      "ganho_acumulado_rs_mwh": 2453.4,
+      "payoff_ratio": 1.42,
+      "sharpe_anualizado": 3.31,
+      "max_drawdown_rs_mwh": 307.3
+    },
+    "5_ml_feriado_regional_com_filtro_amplo": {
+      "dias_totais": 294,
+      "dias_operados": 127,
+      "pct_dias_operados": 43.2,
+      "compras": 38,
+      "vendas": 89,
+      "acerto_direcional_pct": 63.0,
+      "ganho_medio_por_trade_rs_mwh": 19.32,
+      "ganho_acumulado_rs_mwh": 2453.4,
+      "payoff_ratio": 1.42,
+      "sharpe_anualizado": 3.31,
+      "max_drawdown_rs_mwh": 307.3
+    }
+  },
+  "ablacao_trading_2026_spot": {
+    "regua_sazonal_mesa": {
+      "dias_totais": 311,
+      "dias_operados": 186,
+      "pct_dias_operados": 59.8,
+      "compras": 44,
+      "vendas": 142,
+      "acerto_direcional_pct": 66.1,
+      "ganho_medio_por_trade_rs_mwh": 20.64,
+      "ganho_acumulado_rs_mwh": 3838.8,
+      "payoff_ratio": 1.52,
+      "sharpe_anualizado": 5.21,
+      "max_drawdown_rs_mwh": 326.0
+    },
+    "so_preco_calendario": {
+      "dias_totais": 295,
+      "dias_operados": 169,
+      "pct_dias_operados": 57.3,
+      "compras": 31,
+      "vendas": 138,
+      "acerto_direcional_pct": 69.8,
+      "ganho_medio_por_trade_rs_mwh": 23.74,
+      "ganho_acumulado_rs_mwh": 4011.5,
+      "payoff_ratio": 1.43,
+      "sharpe_anualizado": 5.59,
+      "max_drawdown_rs_mwh": 324.6
+    },
+    "mais_carga_renovaveis": {
+      "dias_totais": 295,
+      "dias_operados": 179,
+      "pct_dias_operados": 60.7,
+      "compras": 48,
+      "vendas": 131,
+      "acerto_direcional_pct": 73.2,
+      "ganho_medio_por_trade_rs_mwh": 23.73,
+      "ganho_acumulado_rs_mwh": 4247.8,
+      "payoff_ratio": 1.33,
+      "sharpe_anualizado": 6.13,
+      "max_drawdown_rs_mwh": 284.5
+    },
+    "completo_com_bacias": {
+      "dias_totais": 294,
+      "dias_operados": 187,
+      "pct_dias_operados": 63.6,
+      "compras": 35,
+      "vendas": 152,
+      "acerto_direcional_pct": 69.5,
+      "ganho_medio_por_trade_rs_mwh": 22.07,
+      "ganho_acumulado_rs_mwh": 4127.4,
+      "payoff_ratio": 1.42,
+      "sharpe_anualizado": 5.87,
+      "max_drawdown_rs_mwh": 284.5
+    }
+  },
+  "ablacao_trading_2026_meio_semana_ter_qui": {
+    "regua_sazonal_mesa": {
+      "dias_totais": 136,
+      "dias_operados": 70,
+      "pct_dias_operados": 51.5,
+      "compras": 18,
+      "vendas": 52,
+      "acerto_direcional_pct": 41.4,
+      "ganho_medio_por_trade_rs_mwh": -4.66,
+      "ganho_acumulado_rs_mwh": -326.1,
+      "payoff_ratio": 1.11,
+      "sharpe_anualizado": -1.08,
+      "max_drawdown_rs_mwh": 820.6
+    },
+    "so_preco_calendario": {
+      "dias_totais": 130,
+      "dias_operados": 65,
+      "pct_dias_operados": 50.0,
+      "compras": 5,
+      "vendas": 60,
+      "acerto_direcional_pct": 44.6,
+      "ganho_medio_por_trade_rs_mwh": -3.63,
+      "ganho_acumulado_rs_mwh": -236.1,
+      "payoff_ratio": 1.03,
+      "sharpe_anualizado": -0.79,
+      "max_drawdown_rs_mwh": 596.7
+    },
+    "mais_carga_renovaveis": {
+      "dias_totais": 130,
+      "dias_operados": 76,
+      "pct_dias_operados": 58.5,
+      "compras": 20,
+      "vendas": 56,
+      "acerto_direcional_pct": 52.6,
+      "ganho_medio_por_trade_rs_mwh": -0.61,
+      "ganho_acumulado_rs_mwh": -46.1,
+      "payoff_ratio": 0.87,
+      "sharpe_anualizado": -0.16,
+      "max_drawdown_rs_mwh": 482.7
+    },
+    "completo_com_bacias": {
+      "dias_totais": 129,
+      "dias_operados": 79,
+      "pct_dias_operados": 61.2,
+      "compras": 9,
+      "vendas": 70,
+      "acerto_direcional_pct": 46.8,
+      "ganho_medio_por_trade_rs_mwh": -3.17,
+      "ganho_acumulado_rs_mwh": -250.2,
+      "payoff_ratio": 0.95,
+      "sharpe_anualizado": -0.88,
+      "max_drawdown_rs_mwh": 527.0
+    }
+  },
+  "ablacao_trading_2026_alpha_mesa": {
+    "so_preco_calendario": {
+      "dias_totais": 295,
+      "dias_operados": 114,
+      "pct_dias_operados": 38.6,
+      "compras": 52,
+      "vendas": 62,
+      "acerto_direcional_pct": 68.4,
+      "ganho_medio_por_trade_rs_mwh": 23.73,
+      "ganho_acumulado_rs_mwh": 2705.0,
+      "payoff_ratio": 1.49,
+      "sharpe_anualizado": 3.83,
+      "max_drawdown_rs_mwh": 213.2
+    },
+    "mais_carga_renovaveis": {
+      "dias_totais": 295,
+      "dias_operados": 126,
+      "pct_dias_operados": 42.7,
+      "compras": 63,
+      "vendas": 63,
+      "acerto_direcional_pct": 65.1,
+      "ganho_medio_por_trade_rs_mwh": 25.57,
+      "ganho_acumulado_rs_mwh": 3221.2,
+      "payoff_ratio": 1.95,
+      "sharpe_anualizado": 4.45,
+      "max_drawdown_rs_mwh": 202.8
+    },
+    "completo_com_bacias": {
+      "dias_totais": 294,
+      "dias_operados": 127,
+      "pct_dias_operados": 43.2,
+      "compras": 38,
+      "vendas": 89,
+      "acerto_direcional_pct": 63.0,
+      "ganho_medio_por_trade_rs_mwh": 19.32,
+      "ganho_acumulado_rs_mwh": 2453.4,
+      "payoff_ratio": 1.42,
+      "sharpe_anualizado": 3.31,
+      "max_drawdown_rs_mwh": 307.3
+    }
+  },
+  "pos_projeto_trading_spot": {
+    "sem_filtro_feriado": {
+      "dias_totais": 21,
+      "dias_operados": 6,
+      "pct_dias_operados": 28.6,
+      "compras": 0,
+      "vendas": 6,
+      "acerto_direcional_pct": 66.7,
+      "ganho_medio_por_trade_rs_mwh": 56.54,
+      "ganho_acumulado_rs_mwh": 339.3,
+      "payoff_ratio": 1.59,
+      "sharpe_anualizado": 4.15,
+      "max_drawdown_rs_mwh": 155.9
+    },
+    "com_filtro_feriado": {
+      "dias_totais": 21,
+      "dias_operados": 4,
+      "pct_dias_operados": 19.0,
+      "compras": 0,
+      "vendas": 4,
+      "acerto_direcional_pct": 50.0,
+      "ganho_medio_por_trade_rs_mwh": -24.71,
+      "ganho_acumulado_rs_mwh": -98.8,
+      "payoff_ratio": 0.37,
+      "sharpe_anualizado": -3.08,
+      "max_drawdown_rs_mwh": 155.9
+    }
+  },
+  "pos_projeto_diario_1111_1202": [
+    {
+      "data": "2026-11-11 (qua)",
+      "feriado_nac": 0,
+      "bloqueio_notrade": 0,
+      "liq_prev_sin_gw": 57.2,
+      "ear_sin_pct": 58.4,
+      "ena_mlt_pct": 210.9,
+      "chuva_prev_bacia_mm": 4.7,
+      "pld_t1": 57.3,
+      "regua_sazonal": 57.3,
+      "pld_previsto": 57.3,
+      "pld_real": 57.3,
+      "sinal_sem_filtro": 0,
+      "sinal_operacional": 0,
+      "pnl_operacional_rs_mwh": 0.0
+    },
+    {
+      "data": "2026-11-12 (qui)",
+      "feriado_nac": 0,
+      "bloqueio_notrade": 0,
+      "liq_prev_sin_gw": 58.5,
+      "ear_sin_pct": 58.2,
+      "ena_mlt_pct": 195.0,
+      "chuva_prev_bacia_mm": 4.9,
+      "pld_t1": 57.3,
+      "regua_sazonal": 57.3,
+      "pld_previsto": 57.3,
+      "pld_real": 60.5,
+      "sinal_sem_filtro": 0,
+      "sinal_operacional": 0,
+      "pnl_operacional_rs_mwh": 0.0
+    },
+    {
+      "data": "2026-11-13 (sex)",
+      "feriado_nac": 0,
+      "bloqueio_notrade": 0,
+      "liq_prev_sin_gw": 60.6,
+      "ear_sin_pct": 58.1,
+      "ena_mlt_pct": 173.6,
+      "chuva_prev_bacia_mm": 5.1,
+      "pld_t1": 60.5,
+      "regua_sazonal": 57.3,
+      "pld_previsto": 57.3,
+      "pld_real": 67.3,
+      "sinal_sem_filtro": 0,
+      "sinal_operacional": 0,
+      "pnl_operacional_rs_mwh": 0.0
+    },
+    {
+      "data": "2026-11-14 (sab)",
+      "feriado_nac": 0,
+      "bloqueio_notrade": 0,
+      "liq_prev_sin_gw": 55.6,
+      "ear_sin_pct": 58.0,
+      "ena_mlt_pct": 159.6,
+      "chuva_prev_bacia_mm": 3.7,
+      "pld_t1": 67.3,
+      "regua_sazonal": 57.3,
+      "pld_previsto": 57.3,
+      "pld_real": 311.4,
+      "sinal_sem_filtro": 0,
+      "sinal_operacional": 0,
+      "pnl_operacional_rs_mwh": 0.0
+    },
+    {
+      "data": "2026-11-15 (dom)",
+      "feriado_nac": 1,
+      "bloqueio_notrade": 1,
+      "liq_prev_sin_gw": 51.2,
+      "ear_sin_pct": 57.8,
+      "ena_mlt_pct": 150.2,
+      "chuva_prev_bacia_mm": 4.8,
+      "pld_t1": 311.4,
+      "regua_sazonal": 231.9,
+      "pld_previsto": 139.0,
+      "pld_real": 57.3,
+      "sinal_sem_filtro": -1,
+      "sinal_operacional": 0,
+      "pnl_operacional_rs_mwh": -0.0
+    },
+    {
+      "data": "2026-11-16 (seg)",
+      "feriado_nac": 0,
+      "bloqueio_notrade": 1,
+      "liq_prev_sin_gw": 63.4,
+      "ear_sin_pct": 57.7,
+      "ena_mlt_pct": 144.4,
+      "chuva_prev_bacia_mm": 6.9,
+      "pld_t1": 57.3,
+      "regua_sazonal": 57.3,
+      "pld_previsto": 57.3,
+      "pld_real": 290.6,
+      "sinal_sem_filtro": 0,
+      "sinal_operacional": 0,
+      "pnl_operacional_rs_mwh": 0.0
+    },
+    {
+      "data": "2026-11-17 (ter)",
+      "feriado_nac": 0,
+      "bloqueio_notrade": 0,
+      "liq_prev_sin_gw": 67.3,
+      "ear_sin_pct": 57.7,
+      "ena_mlt_pct": 138.7,
+      "chuva_prev_bacia_mm": 9.9,
+      "pld_t1": 290.6,
+      "regua_sazonal": 403.7,
+      "pld_previsto": 224.0,
+      "pld_real": 325.8,
+      "sinal_sem_filtro": -1,
+      "sinal_operacional": -1,
+      "pnl_operacional_rs_mwh": -35.2
+    },
+    {
+      "data": "2026-11-18 (qua)",
+      "feriado_nac": 0,
+      "bloqueio_notrade": 0,
+      "liq_prev_sin_gw": 68.8,
+      "ear_sin_pct": 57.6,
+      "ena_mlt_pct": 134.6,
+      "chuva_prev_bacia_mm": 9.4,
+      "pld_t1": 325.8,
+      "regua_sazonal": 441.8,
+      "pld_previsto": 324.4,
+      "pld_real": 120.6,
+      "sinal_sem_filtro": 0,
+      "sinal_operacional": 0,
+      "pnl_operacional_rs_mwh": -0.0
+    },
+    {
+      "data": "2026-11-19 (qui)",
+      "feriado_nac": 0,
+      "bloqueio_notrade": 0,
+      "liq_prev_sin_gw": 66.7,
+      "ear_sin_pct": 57.5,
+      "ena_mlt_pct": 134.0,
+      "chuva_prev_bacia_mm": 7.8,
+      "pld_t1": 120.6,
+      "regua_sazonal": 104.7,
+      "pld_previsto": 82.2,
+      "pld_real": 241.4,
+      "sinal_sem_filtro": -1,
+      "sinal_operacional": -1,
+      "pnl_operacional_rs_mwh": -120.8
+    },
+    {
+      "data": "2026-11-20 (sex)",
+      "feriado_nac": 1,
+      "bloqueio_notrade": 1,
+      "liq_prev_sin_gw": 56.4,
+      "ear_sin_pct": 57.4,
+      "ena_mlt_pct": 133.8,
+      "chuva_prev_bacia_mm": 7.2,
+      "pld_t1": 241.4,
+      "regua_sazonal": 205.3,
+      "pld_previsto": 110.8,
+      "pld_real": 57.3,
+      "sinal_sem_filtro": -1,
+      "sinal_operacional": 0,
+      "pnl_operacional_rs_mwh": -0.0
+    },
+    {
+      "data": "2026-11-21 (sab)",
+      "feriado_nac": 0,
+      "bloqueio_notrade": 1,
+      "liq_prev_sin_gw": 59.5,
+      "ear_sin_pct": 57.4,
+      "ena_mlt_pct": 134.0,
+      "chuva_prev_bacia_mm": 6.2,
+      "pld_t1": 57.3,
+      "regua_sazonal": 57.3,
+      "pld_previsto": 57.3,
+      "pld_real": 57.3,
+      "sinal_sem_filtro": 0,
+      "sinal_operacional": 0,
+      "pnl_operacional_rs_mwh": 0.0
+    },
+    {
+      "data": "2026-11-22 (dom)",
+      "feriado_nac": 0,
+      "bloqueio_notrade": 0,
+      "liq_prev_sin_gw": 56.0,
+      "ear_sin_pct": 57.4,
+      "ena_mlt_pct": 134.5,
+      "chuva_prev_bacia_mm": 9.2,
+      "pld_t1": 57.3,
+      "regua_sazonal": 57.3,
+      "pld_previsto": 57.3,
+      "pld_real": 57.3,
+      "sinal_sem_filtro": 0,
+      "sinal_operacional": 0,
+      "pnl_operacional_rs_mwh": 0.0
+    },
+    {
+      "data": "2026-11-23 (seg)",
+      "feriado_nac": 0,
+      "bloqueio_notrade": 0,
+      "liq_prev_sin_gw": 63.6,
+      "ear_sin_pct": 57.5,
+      "ena_mlt_pct": 141.9,
+      "chuva_prev_bacia_mm": 9.0,
+      "pld_t1": 57.3,
+      "regua_sazonal": 57.3,
+      "pld_previsto": 57.3,
+      "pld_real": 57.3,
+      "sinal_sem_filtro": 0,
+      "sinal_operacional": 0,
+      "pnl_operacional_rs_mwh": 0.0
+    },
+    {
+      "data": "2026-11-24 (ter)",
+      "feriado_nac": 0,
+      "bloqueio_notrade": 0,
+      "liq_prev_sin_gw": 65.7,
+      "ear_sin_pct": 57.6,
+      "ena_mlt_pct": 154.0,
+      "chuva_prev_bacia_mm": 12.1,
+      "pld_t1": 57.3,
+      "regua_sazonal": 57.3,
+      "pld_previsto": 57.3,
+      "pld_real": 114.4,
+      "sinal_sem_filtro": 0,
+      "sinal_operacional": 0,
+      "pnl_operacional_rs_mwh": 0.0
+    },
+    {
+      "data": "2026-11-25 (qua)",
+      "feriado_nac": 0,
+      "bloqueio_notrade": 0,
+      "liq_prev_sin_gw": 63.8,
+      "ear_sin_pct": 57.7,
+      "ena_mlt_pct": 156.9,
+      "chuva_prev_bacia_mm": 11.0,
+      "pld_t1": 114.4,
+      "regua_sazonal": 83.4,
+      "pld_previsto": 57.3,
+      "pld_real": 87.8,
+      "sinal_sem_filtro": -1,
+      "sinal_operacional": -1,
+      "pnl_operacional_rs_mwh": 26.6
+    },
+    {
+      "data": "2026-11-26 (qui)",
+      "feriado_nac": 0,
+      "bloqueio_notrade": 0,
+      "liq_prev_sin_gw": 63.5,
+      "ear_sin_pct": 57.7,
+      "ena_mlt_pct": 161.3,
+      "chuva_prev_bacia_mm": 11.3,
+      "pld_t1": 87.8,
+      "regua_sazonal": 68.9,
+      "pld_previsto": 57.3,
+      "pld_real": 57.3,
+      "sinal_sem_filtro": -1,
+      "sinal_operacional": -1,
+      "pnl_operacional_rs_mwh": 30.5
+    },
+    {
+      "data": "2026-11-27 (sex)",
+      "feriado_nac": 0,
+      "bloqueio_notrade": 0,
+      "liq_prev_sin_gw": 62.4,
+      "ear_sin_pct": 57.8,
+      "ena_mlt_pct": 170.9,
+      "chuva_prev_bacia_mm": 9.7,
+      "pld_t1": 57.3,
+      "regua_sazonal": 57.3,
+      "pld_previsto": 57.3,
+      "pld_real": 57.3,
+      "sinal_sem_filtro": 0,
+      "sinal_operacional": 0,
+      "pnl_operacional_rs_mwh": 0.0
+    },
+    {
+      "data": "2026-11-28 (sab)",
+      "feriado_nac": 0,
+      "bloqueio_notrade": 0,
+      "liq_prev_sin_gw": 53.9,
+      "ear_sin_pct": 58.1,
+      "ena_mlt_pct": 195.0,
+      "chuva_prev_bacia_mm": 9.5,
+      "pld_t1": 57.3,
+      "regua_sazonal": 57.3,
+      "pld_previsto": 57.3,
+      "pld_real": 57.3,
+      "sinal_sem_filtro": 0,
+      "sinal_operacional": 0,
+      "pnl_operacional_rs_mwh": -0.0
+    },
+    {
+      "data": "2026-11-29 (dom)",
+      "feriado_nac": 0,
+      "bloqueio_notrade": 0,
+      "liq_prev_sin_gw": 49.8,
+      "ear_sin_pct": 58.2,
+      "ena_mlt_pct": 195.0,
+      "chuva_prev_bacia_mm": 8.4,
+      "pld_t1": 57.3,
+      "regua_sazonal": 57.3,
+      "pld_previsto": 57.3,
+      "pld_real": 57.3,
+      "sinal_sem_filtro": 0,
+      "sinal_operacional": 0,
+      "pnl_operacional_rs_mwh": 0.0
+    },
+    {
+      "data": "2026-11-30 (seg)",
+      "feriado_nac": 0,
+      "bloqueio_notrade": 0,
+      "liq_prev_sin_gw": 59.4,
+      "ear_sin_pct": 58.4,
+      "ena_mlt_pct": 180.1,
+      "chuva_prev_bacia_mm": 7.6,
+      "pld_t1": 57.3,
+      "regua_sazonal": 57.3,
+      "pld_previsto": 57.3,
+      "pld_real": 57.3,
+      "sinal_sem_filtro": 0,
+      "sinal_operacional": 0,
+      "pnl_operacional_rs_mwh": -0.0
+    },
+    {
+      "data": "2026-12-01 (ter)",
+      "feriado_nac": 0,
+      "bloqueio_notrade": 0,
+      "liq_prev_sin_gw": 62.7,
+      "ear_sin_pct": 58.6,
+      "ena_mlt_pct": 168.1,
+      "chuva_prev_bacia_mm": 7.0,
+      "pld_t1": 57.3,
+      "regua_sazonal": 57.3,
+      "pld_previsto": 57.3,
+      "pld_real": 57.3,
+      "sinal_sem_filtro": 0,
+      "sinal_operacional": 0,
+      "pnl_operacional_rs_mwh": 0.0
+    },
+    {
+      "data": "2026-12-02 (qua)",
+      "feriado_nac": 0,
+      "bloqueio_notrade": 0,
+      "liq_prev_sin_gw": 66.3,
+      "ear_sin_pct": 58.8,
+      "ena_mlt_pct": 158.9,
+      "chuva_prev_bacia_mm": 8.6,
+      "pld_t1": 57.3,
+      "regua_sazonal": 57.3,
+      "pld_previsto": NaN,
+      "pld_real": 57.3,
+      "sinal_sem_filtro": 0,
+      "sinal_operacional": 0,
+      "pnl_operacional_rs_mwh": 0.0
+    }
+  ],
+  "sinal_operacional_hoje": {
+    "decisao": "2026-12-03",
+    "alvo_d2": "2026-12-05",
+    "dia_semana_alvo": "sab",
+    "pld_ultimo_conhecido_t1_rs_mwh": 57.72,
+    "cmo_ultimo_conhecido_t1_rs_mwh": 14.68,
+    "regua_sazonal_d2_rs_mwh": 57.31,
+    "pld_previsto_d2_rs_mwh": 57.31,
+    "variacao_esperada_spot_rs_mwh": -0.41,
+    "alpha_esperado_vs_sazonal_rs_mwh": 0.0,
+    "bloqueio_feriado": false,
+    "sinal_spot": "NEUTRO (DENTRO DA BANDA / PISO)",
+    "sinal_alpha_mesa": "NEUTRO (DENTRO DA BANDA / PISO)",
+    "fundamentos_previstos": {
+      "carga_liquida_sin_gw": 52.91,
+      "choque_carga_liquida_sin_gw": -10.03,
+      "choque_eolica_ne_gw": 4.01,
+      "ear_sin_pct": 59.12,
+      "ena_sin_pct_mlt": 109.1,
+      "chuva_prev_bacias_d0_d2_mm_dia": 6.2,
+      "chuva_prev_bacias_t1_t2_mm_dia": 10.87
+    }
+  }
+}
