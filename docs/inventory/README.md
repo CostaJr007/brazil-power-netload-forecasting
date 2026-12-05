@@ -16,6 +16,7 @@
 | weather_acquisition.md | Readable summary of the batch and its limits |
 | weather_summary.json | Files, sizes, hashes and invalid geometries |
 | pipeline_status.md / pipeline_status.json | State of the last run and Silver snapshot counts |
+| sinal_compra_venda_results.json | Walk-forward ablation, regional holiday effect, No-Trade strategies and live D+2 pre-ONS signal |
 | windows_task.json | Windows task configuration and result of the test trigger |
 
 The JSON files are audit evidence, not Gold tables. An HTTP 200 proves a response; a recent maximum date proves that reference is present, but not that every entity/period is complete.

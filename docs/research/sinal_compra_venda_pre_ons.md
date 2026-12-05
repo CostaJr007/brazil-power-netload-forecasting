@@ -1,76 +1,79 @@
-# Sinal Pré-ONS de Compra e Venda (D+2): Demanda, Renováveis, Bacias e Feriados
+# Pre-ONS D+2 Buy/Sell Signal: Demand, Renewables, Basins and Regional Holidays
 
-Este módulo ([feriados_br.py](../../models/feriados_br.py), [decisao_operador.py](../../models/decisao_operador.py), [baixar_chuva_prevista_bacias.py](../../scripts/baixar_chuva_prevista_bacias.py) e [sinal_compra_venda.py](../../scripts/sinal_compra_venda.py)) testa a hipótese operacional central: **antecipar em D+2 (~19 h antes de a ONS publicar o DESSEM e o CMO do dia-alvo $T$) se o PLD estimado do submercado SE vai subir (`COMPRA`) ou cair (`VENDA`)**, combinando meteorologia de carga, usinas renováveis e bacias hidrográficas, além de tratamento explícito de feriados.
+This module ([feriados_br.py](../../models/feriados_br.py), [decisao_operador.py](../../models/decisao_operador.py), [baixar_chuva_prevista_bacias.py](../../scripts/baixar_chuva_prevista_bacias.py) and [sinal_compra_venda.py](../../scripts/sinal_compra_venda.py)) tests the core operational hypothesis: **anticipating at D+2 (~19 h before ONS publishes DESSEM and CMO for target day T) whether the estimated Southeast (`SE`) spot price (`PLD`) will rise (`COMPRA` / Buy) or fall (`VENDA` / Sell)**, combining weather forecasts for load, renewables, and hydro basins with explicit holiday handling.
 
----
-
-## 1. Relógio Operacional e Garantia Contra Vazamento
-
-A decisão para o dia-alvo $T$ é tomada na noite de $D = T - 2$ (após as 20 h de Brasília):
-
-- **Preços conhecidos:** `CMO` e `PLD` até $T - 1$ (publicados pela ONS entre 15 h e 17 h de $T - 2$). Os valores de $T$ ainda **não existem**. Limites regulatórios ANEEL (`pld_min`, `pld_max_estrutural`) do ano já são públicos.
-- **Camada física pré-ONS (sem DESSEM):** previsões horárias de `carga`, `eolica` e `solar` geradas em *walk-forward* trimestral apenas com balanço verificado até $T - 3$ (`D - 1`) e previsões meteorológicas arquivadas emitidas até $D - 1$ (`previous_day3` para $T$ e `previous_day2` para $T - 1$, medindo o choque diário previsto $\widehat{\Delta \text{Carga Líquida}}_T$).
-- **Hidrologia e chuva nas bacias:** `EAR %`, `ENA % MLT` e chuva observada ponderada por área nos polígonos das bacias (`MERGE/CPTEC`) cortados em $T - 3$ (`D - 1`), somados às previsões arquivadas GFS + ECMWF em 42 pontos internos das 26 bacias mapeadas (`previous_day3` para $[T-2..T]$ e `previous_day5` para $[T+1, T+2]$, todas emitidas $\le D - 1$).
-- **Testes automatizados:** [test_decisao_operador.py](../../tests/test_decisao_operador.py) perturba preços futuros ($\ge T$), hidrologia/MERGE ($\ge D$) e previsões de chuva além do horizonte causal, verificando igualdade numérica estrita (`95 passed` na suíte completa).
+Command: `scripts/sinal_compra_venda.py`. Results: [sinal_compra_venda_results.json](../inventory/sinal_compra_venda_results.json).
+Row-level backtest panel: `data/gold/sinal_compra_venda_historico.parquet`.
 
 ---
 
-## 2. Efeito dos Feriados Estaduais e de Capitais na Carga D+2
+## 1. Operational Clock and Anti-Leakage Guarantees
 
-Em [feriados_br.py](../../models/feriados_br.py), codificamos os feriados nacionais, móveis (Carnaval, Quarta de Cinzas, Sexta-Feira Santa, Corpus Christi), recesso de fim de ano (`24/12–02/01`) e **feriados estaduais e municipais das capitais ponderados pela fração da carga de cada subsistema** (ex.: `09/07` e `25/01` em SP, `20/01` e `23/04` no RJ, `20/09` no RS, `24/06` São João e `02/07` no NE, `15/08` no PA).
+The decision for target day `T` runs on the evening of `D = T − 2` (after 8 pm Brasília time):
 
-| Recorte da Carga Horária D+2 (SIN, ML puro sem DESSEM) | Horas | MAE Calendário Base (MW) | MAE c/ Feriados Regionais (MW) | Ganho |
+- **Known prices:** `CMO` and `PLD` up to `T − 1` (published by ONS between 15:00 and 17:00 on `T − 2`). Values for `T` do **not exist yet**. Annual ANEEL regulatory bounds (`pld_min`, `pld_max_estrutural`) are public at the start of each year.
+- **Pre-ONS physical layer (no DESSEM):** hourly forecasts of `carga` (load), `eolica` (wind) and `solar` generated in strict quarterly walk-forward using only verified energy balance up to `T − 3` (`D − 1`) and archived weather forecasts issued up to `D − 1` (`previous_day3` for `T` and `previous_day2` for `T − 1`, measuring the expected daily net-load shock `Δ Net Load(T)`).
+- **Basin hydrology and rain:** `EAR %`, `ENA % MLT`, and area-weighted observed basin rainfall (`MERGE/CPTEC` across ONS polygons) cut at `T − 3` (`D − 1`), combined with archived GFS + ECMWF rainfall forecasts at 42 interior points across the 26 mapped ENA basins (`previous_day3` for `[T−2..T]` and `previous_day5` for `[T+1, T+2]`, all issued `≤ D − 1`).
+- **Automated leakage tests:** [test_decisao_operador.py](../../tests/test_decisao_operador.py) perturbs future prices (`≥ T`), future hydrology/MERGE (`≥ D`), and future weather runs beyond the causal cutoff, asserting bit-identical outputs (`95 passed` across the full suite).
+
+---
+
+## 2. Effect of State and Capital Holidays on D+2 Load
+
+In [feriados_br.py](../../models/feriados_br.py), we encode national holidays, movable dates (Carnival, Ash Wednesday, Good Friday, Corpus Christi), year-end recess (`24/12–02/01`), and **state (`Lei 9.093/95`) and major capital municipal holidays weighted by each subsystem's load share** (e.g. `25/01` and `09/07` in SP, `20/01` and `23/04` in RJ, `20/09` in RS, `24/06` São João and `02/07` in NE, `15/08` in PA).
+
+| SIN Hourly D+2 Load Slice (Pure ML, no DESSEM) | Hours | Base Calendar MAE (MW) | MAE w/ Regional Holidays (MW) | Gain |
 |---|---:|---:|---:|---:|
-| **2025–2026 (todos os dias)** | 16.824 | 1.614,2 | **1.594,1** | **+1,25%** |
-| **2025–2026 (dias c/ feriado estadual/capital)** | 1.272 | 701,5 | **667,2** | **+4,89%** |
-| **2025–2026 (recesso de fim de ano `24/12–02/01`)** | 288 | 3.785,4 | **3.418,0** | **+9,70%** |
-| **2026 fora da amostra (todos os dias)** | 8.064 | 1.730,7 | **1.696,3** | **+1,98%** |
-| **2026 fora da amostra (dias c/ feriado regional)** | 576 | 791,7 | **738,2** | **+6,76%** |
+| **2025–2026 (all days)** | 16,824 | 1,614.2 | **1,594.1** | **+1.25%** |
+| **2025–2026 (regional/capital holiday days)** | 1,272 | 701.5 | **667.2** | **+4.89%** |
+| **2025–2026 (year-end recess `24/12–02/01`)** | 288 | 3,785.4 | **3,418.0** | **+9.70%** |
+| **2026 out-of-sample (all days)** | 8,064 | 1,730.7 | **1,696.3** | **+1.98%** |
+| **2026 out-of-sample (regional holiday days)** | 576 | 791.7 | **738.2** | **+6.76%** |
 
 ---
 
-## 3. Ablação no Preço (`PLD` SE D+2) e nos Sinais de Compra/Venda (2026)
+## 3. Price (`PLD SE D+2`) and Buy/Sell Signal Ablation (2026)
 
-A seleção em **2025** congelou o gatilho de convicção em $\tau = 12{,}0\text{ R\$/MWh}$ (só opera quando $|\widehat{\text{PLD}}_T - \text{Referência}| > 12\text{ R\$/MWh}$, com trava física impedindo venda quando o preço já está no piso regulatório `57,31 R$/MWh`).
+Selection on **2025** froze the conviction threshold at `τ = 12.0 R$/MWh` (a trade triggers only when `|PLD_predicted(T) − Reference| > 12 R$/MWh`, with a physical floor guard blocking Sell signals when the last known price is already at the ANEEL regulatory floor `57.31 R$/MWh`).
 
-### 3.1 Escada de Ablação dos Sinais em 2026 (com Filtro *No-Trade* de Feriados)
+### 3.1 Information-Layer Ablation in 2026 (Holiday No-Trade Filter Active)
 
-| Configuração em 2026 (`n = 294–311` dias) | Spot: Acerto % | Spot: R$/MWh por trade | Spot: Acumulado (R$/MWh) | Spot: Sharpe | Alpha vs Mesa: Acerto % | Alpha: R$/MWh por trade | Alpha: Payoff | Alpha: Sharpe |
+| 2026 Configuration (`n = 294–311` days) | Spot: Hit % | Spot: `R$/MWh` per trade | Spot: Total (`R$/MWh`) | Spot: Sharpe | Alpha vs Desk Curve: Hit % | Alpha: `R$/MWh` per trade | Alpha: Payoff | Alpha: Sharpe |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **1. Régua Sazonal (dia da semana)** | 66,1% | 20,64 | +3.838,8 | 5,21 | — | — | — | — |
-| **2. ML só Preço + Calendário** | 69,8% | 23,74 | +4.011,5 | 5,59 | 68,4% | 23,73 | 1,49 | 3,83 |
-| **3. ML + Carga, Eólica e Solar (D+2)** | **73,2%** | **23,73** | **+4.247,8** | **6,13** | **65,1%** | **25,57** | **1,95** | **4,45** |
-| **4. ML Completo (+ Bacias: EAR, ENA e Chuva)** | 69,5% | 22,07 | +4.127,4 | 5,87 | 63,0% | 19,32 | 1,42 | 3,31 |
+| **1. Seasonal Rule (weekday curve)** | 66.1% | 20.64 | +3,838.8 | 5.21 | — | — | — | — |
+| **2. ML Price + Calendar only** | 69.8% | 23.74 | +4,011.5 | 5.59 | 68.4% | 23.73 | 1.49 | 3.83 |
+| **3. ML + D+2 Load, Wind & Solar** | **73.2%** | **23.73** | **+4,247.8** | **6.13** | **65.1%** | **25.57** | **1.95** | **4.45** |
+| **4. Full ML (+ Basins: EAR, ENA & Rain)** | 69.5% | 22.07 | +4,127.4 | 5.87 | 63.0% | 19.32 | 1.42 | 3.31 |
 
-### 3.2 O que funcionou de verdade vs. resultados negativos honestos
+### 3.2 What Actually Works vs. Honest Negative Results
 
-1. **O ganho diário pré-ONS vem da meteorologia de Carga + Eólica + Solar (`ml_carga_renov`):**
-   - No MAE do PLD em 2026, adicionar as previsões D+2 de demanda, vento e sol reduziu o erro de `35,38 R$/MWh` (régua sazonal) para **`33,55 R$/MWh` no GBM**, **`31,39 R$/MWh` no Blend (`−11,3%`)** e **`30,66 R$/MWh` no Ridge (`−13,3%`)**; na janela turbulenta de nov–dez/2026, caiu de `59,67` para **`47,95 R$/MWh` (`−19,6%`)**.
-   - No *trading* contra a régua sazonal de mesa (onde o salto de segunda-feira e a queda de sábado já estão precificados, equilibrando `63 compras` e `63 vendas`), `mais_carga_renovaveis` elevou o resultado acumulado de `+2.705` para **`+3.221 R$/MWh`**, o *Payoff Ratio* de `1,49` para **`1,95`** e o Sharpe de `3,83` para **`4,45`**.
-2. **Por que adicionar nível de bacias (`ml_completo_gbm`) ajudou em 2025 mas perdeu um pouco em 2026:**
-   - Em **2025 (ano seco, `ENA = 77,6% MLT`)**, o modelo completo com bacias venceu (`37,73 vs 38,47 R$/MWh`) e por isso foi selecionado automaticamente.
-   - Em **2026 (ano úmido, `ENA = 112,5% MLT`)**, a mudança de regime hidrológico fez a árvore treinada apenas em `2024–2025` subestimar o nível do PLD (`viés = −21,6 R$/MWh`), devolvendo `1,55 R$/MWh` de MAE frente ao `ml_carga_renov_gbm`. Fisicamente, o `CMO` diário do DESSEM reage em 24–48 h à **carga líquida**, enquanto a chuva nas bacias altera o valor da água em degraus **semanais (PMO/DECOMP)** e exige múltiplos ciclos hidrológicos (seco + úmido) no treino.
-3. **Meio de semana puro (`Terça a Quinta`) vs. transições semanais:**
-   - Isolando apenas `terça, quarta e quinta` (sem o efeito fim de semana/segunda), a régua sazonal perde dinheiro (`41,4%` de acerto, `−326 R$/MWh`). A meteorologia de Carga + Renováveis subiu o acerto em **`+11,2 p.p.` (`52,6%`, `−46 R$/MWh`)**, mostrando que prever ruído intrassemanal puro de `CMO` em D+2 ainda é próximo de *break-even*: o grosso do *edge* direcional vem de dimensionar **o tamanho real das rampas de segunda, sexta e fim de semana** quando entram frentes frias, ondas de calor ou variações de vento no NE.
+1. **The daily pre-ONS edge comes from Load + Wind + Solar weather (`ml_carga_renov`):**
+   - On 2026 `PLD` MAE, adding D+2 forecasts for demand, wind, and solar reduced error from `35.38 R$/MWh` (seasonal weekday benchmark) to **`33.55 R$/MWh` (GBM)**, **`31.39 R$/MWh` (Blend, −11.3%)**, and **`30.66 R$/MWh` (Ridge, −13.3%)**; in the turbulent Nov–Dec 2026 window, GBM MAE dropped from `59.67` to **`47.95 R$/MWh` (−19.6%)**.
+   - Trading against the seasonal desk benchmark (where standard Monday jumps and Saturday drops are already priced in, yielding an even split of `63 Buys` and `63 Sells`), `mais_carga_renovaveis` lifted cumulative P&L from `+2,705` to **`+3,221.2 R$/MWh`**, Payoff Ratio from `1.49` to **`1.95`**, and annualized Sharpe from `3.83` to **`4.45`**.
+2. **Why adding raw basin levels (`ml_completo_gbm`) helped in 2025 but underperformed in 2026:**
+   - In **2025 (dry year, `ENA = 77.6% MLT`)**, the full model with basin features won (`37.73` vs `38.47 R$/MWh`) and was therefore auto-selected for 2026.
+   - In **2026 (wetter year, `ENA = 112.5% MLT`)**, the hydrological regime shift caused a tree trained only on `2024–2025` to under-predict price levels (`bias = −21.58 R$/MWh`), giving back `1.55 R$/MWh` MAE vs `ml_carga_renov_gbm`. Physically, DESSEM daily `CMO` reacts within 24–48 h to **net load**, whereas basin rain shifts water value (`FCF`) on **weekly PMO/DECOMP** revisions and requires multi-cycle (dry + wet) training history.
+3. **Pure mid-week days (`Tue–Thu`) vs. weekly transitions:**
+   - Isolating `Tuesday–Thursday` only (removing weekend/Monday transitions), the seasonal benchmark loses money (`41.4%` hit rate, `−326.1 R$/MWh`). Load + Renewables lifted accuracy by **`+11.2 pp` (`52.6%`, `−46.1 R$/MWh`)**, showing that daily mid-week `CMO` noise remains near break-even at D+2: practical P&L comes from sizing **Monday, Friday, and weekend ramps** ahead of ONS when cold fronts, heat waves, or NE wind shifts hit.
 
 ---
 
-## 4. Comparação das 4 Estratégias de Feriado (2026)
+## 4. Comparison of the 4 Holiday Strategies (2026)
 
-| Estratégia (2026) | Alpha Mesa: Trades | Alpha: Acerto % | Alpha: Max Drawdown (R$/MWh) | Spot: Trades | Spot: Acerto % | Spot: Acumulado (R$/MWh) |
+| 2026 Strategy | Desk Alpha: Trades | Alpha: Hit % | Alpha: Max DD (`R$/MWh`) | Spot: Trades | Spot: Hit % | Spot: Total (`R$/MWh`) |
 |---|---:|---:|---:|---:|---:|---:|
-| **1. ML Base, sem filtro No-Trade** | 138 | 64,5% | 325,2 | 201 | 70,6% | +4.906,6 |
-| **2. ML + Feriados Regionais, sem filtro** | 140 | **65,0%** | 334,9 | 200 | 70,5% | +4.756,1 |
-| **3. ML Base + Filtro No-Trade** | 126 | 61,9% | 325,2 | 189 | 69,8% | +4.244,6 |
-| **4. Ambos (ML Regional + Filtro No-Trade)** | 127 | 63,0% | **307,3** | 187 | 69,5% | +4.127,4 |
+| **1. Base ML, no filter** | 138 | 64.5% | 325.2 | 201 | 70.6% | +4,906.6 |
+| **2. Regional Holiday ML, no filter** | 140 | **65.0%** | 334.9 | 200 | 70.5% | +4,756.1 |
+| **3. Base ML + No-Trade Filter** | 126 | 61.9% | 325.2 | 189 | 69.8% | +4,244.6 |
+| **4. Both (Regional ML + No-Trade Filter)** | 127 | 63.0% | **307.3** | 187 | 69.5% | +4,127.4 |
 
-- **Interpretação prática para o operador:** no comparativo *spot* bruto (`PLD_T - PLD_{T-1}`), bloquear o próprio feriado nacional abre mão de vendas fáceis (em `15/11` e `20/11` o PLD caiu de `311` e `241` para `57,3 R$/MWh`), mas no **mercado de balcão (Alpha Mesa)** — onde o mercado já precifica que o feriado terá carga menor — combinar **feriados regionais no ML + filtro No-Trade** reduziu o *drawdown* máximo para **`307,3 R$/MWh`** e bloqueou a volta pós-feriado de segunda-feira `16/11` (`57,3 → 290,6 R$/MWh`), onde os lags de D+2 falhariam.
+- **Operational takeaway:** in raw spot returns (`PLD_T − PLD_{T−1}`), blocking the holiday *itself* forgoes predictable holiday shorts (on `15/11` and `20/11`, `PLD` dropped from `311.4` and `241.4` to `57.3 R$/MWh`), whereas against an **OTC desk benchmark (Alpha)** — which already prices the holiday load drop — combining **regional holidays in ML + the No-Trade filter** achieved the lowest max drawdown (**`307.3 R$/MWh`**) and blocked the post-holiday Monday rebound on `16/11` (`57.3 → 290.6 R$/MWh`), where D+2 lag features fail.
 
 ---
 
-## 5. Sinal Operacional Ao Vivo (`Alvo: 2026-12-05`, Sábado)
+## 5. Live Operational Signal (`Target: Saturday, 2026-12-05`)
 
-Executado com corte pré-ONS (`decisao = 2026-12-03`):
-- **Último preço publicado (`04/12`):** `PLD = R$ 57,72/MWh` (`CMO = R$ 14,68/MWh`, próximo ao piso `57,31`).
-- **Fundamentos previstos pelo modelo para `05/12`:** Carga Líquida SIN = `52,91 GW` (queda de `−10,03 GW`), choque eólico NE = `+4,01 GW`, `EAR SIN = 59,12%`, `ENA = 109,1% MLT`, chuva prevista nas bacias subindo de `6,2` para **`10,87 mm/dia`** em `T+1..T+2`.
-- **Previsão D+2 (`05/12`):** **`R$ 57,31/MWh` (piso regulatório)** → **Sinal: `NEUTRO (DENTRO DA BANDA / PISO)`**.
+Executed with strict pre-ONS cutoff (`decision = 2026-12-03`):
+- **Last published price (`04/12`):** `PLD = 57.72 R$/MWh` (`CMO = 14.68 R$/MWh`, near the `57.31` floor).
+- **Predicted fundamentals (`05/12`):** SIN Net Load = `52.91 GW` (`−10.03 GW` shock), NE wind shock = `+4.01 GW`, `EAR SIN = 59.12%`, `ENA = 109.1% MLT`, basin forecast rain rising from `6.2` to **`10.87 mm/day`** (`T+1..T+2`).
+- **D+2 Forecast (`05/12`):** **`57.31 R$/MWh` (ANEEL floor)** → **Signal: `NEUTRO (IN BAND / FLOOR)`**.

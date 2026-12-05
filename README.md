@@ -92,6 +92,7 @@ Details and limitations: [docs/sources.md](docs/sources.md), [docs/pipeline_diar
 - **Honest negatives:** extra heat features, a second-stage residual model and fuzzy-logic risk bands were tested and **did not** beat the simpler model out of sample; they are documented, not shipped.
 - **Week replay:** forecasts rebuilt with data cut at 10 pm the day before (Nov 4–10, 2026; inputs are today's revised values, so this is a replay, not a true as-of run): D+2 beat its benchmark by 20%; D+1 lost 5.2% to the bias-corrected schedule during a heat wave, when the operator's bias flipped sign.
 - **2026 is a validation year, not a pristine test set:** several design checks (bias-correction window, residual models, fuzzy bands) were run on it. The recipes are now frozen; the stored daily operational forecasts from Nov 2026 onwards are the clean out-of-sample test.
+- **Pre-ONS D+2 Buy/Sell decision module (`SE` spot price, separate module):** state/capital load-weighted holidays cut D+2 load MAE by 6.8% on regional holidays (9.7% at year-end recess); D+2 weather forecasts for Load + Wind + Solar cut 2026 `PLD` MAE by 5.2% (GBM) to 13.3% (Ridge), lift spot directional accuracy to 73.2% (Sharpe 6.13), and achieve 1.95 payoff ratio / 4.45 Sharpe over the weekday desk curve; adding basin levels helped in dry 2025 but over-sold wet 2026 because ONS re-prices water value weekly (PMO/DECOMP) rather than daily ([sinal_compra_venda_pre_ons.md](docs/research/sinal_compra_venda_pre_ons.md)).
 
 ## How to run
 
@@ -111,6 +112,7 @@ python -m venv .venv
 # 4. Archived weather forecasts for the models (Open-Meteo, free for non-commercial use; a few thousand calls)
 .\.venv\Scripts\python.exe scripts/baixar_previsao_renovaveis.py --dias 2 3    # wind/solar at plant locations, D+1 and D+2
 .\.venv\Scripts\python.exe scripts/baixar_temperatura_prevista.py --dias 2 3   # temperature at capital cities
+.\.venv\Scripts\python.exe scripts/baixar_chuva_prevista_bacias.py             # archived GFS/ECMWF basin rain, D+3 and D+5
 .\.venv\Scripts\python.exe scripts/gold.py                                     # refresh the Gold views
 
 # 5. Query the views
@@ -123,6 +125,7 @@ python -m venv .venv
 
 # 7. Tomorrow's and the day after's net-load forecast (best after 8 pm Brasília time; needs step 6)
 .\.venv\Scripts\python.exe scripts/prever_carga_liquida.py
+.\.venv\Scripts\python.exe scripts/sinal_compra_venda.py                       # pre-ONS D+2 Buy/Sell backtest & live signal
 
 # 8. BI: star-schema tables, the HTML dashboard (docs/dashboard/index.html) and the Power BI project (bi/Energia.pbip)
 .\.venv\Scripts\python.exe scripts/exportar_bi.py
@@ -142,7 +145,7 @@ python -m venv .venv
 ```
 configs/             schema contracts, collection policies, basin mapping
 scripts/             pipeline (acquire, pipeline, silver, basins, gold, backfill, status), backtests, forecast, BI export
-models/              Gold readers, data cleaning, models (load, renewables, inflow), validation and operations
+models/              Gold readers, data cleaning, models (load, renewables, inflow, holidays, pre-ONS decision), validation and operations
 bi/                  Power BI project as code (PBIP + TMDL) and dashboard guide
 scripts/preparacao/  inventory and contract generators (run only if a source changes)
 scripts/diagnostico/ audits and one-off investigations (residual diagnostics, fuzzy-logic test)
@@ -167,9 +170,9 @@ data/                (not in git) bronze/ silver/ gold/ bi/ runs/
 - [docs/paper.md](docs/paper.md): technical report (data, methodology, results, negative results, limitations).
 - [docs/results.md](docs/results.md): summary, audits, limitations and next steps (English).
 - [bi/README.md](bi/README.md): Power BI dashboard (star schema, DAX measures, pages).
-- Detailed research notes: [net load D+1](docs/research/carga_liquida_d1.md), [net load D+2](docs/research/carga_liquida_d2.md), [load D+1](docs/research/carga_d1.md), [inflow and daily load](docs/research/modelagem_meteorologia_energia.md), [solar and seasonality](docs/research/solar_e_sazonalidade.md).
+- Detailed research notes: [net load D+1](docs/research/carga_liquida_d1.md), [net load D+2](docs/research/carga_liquida_d2.md), [load D+1](docs/research/carga_d1.md), [inflow and daily load](docs/research/modelagem_meteorologia_energia.md), [solar and seasonality](docs/research/solar_e_sazonalidade.md), [pre-ONS D+2 Buy/Sell signal](docs/research/sinal_compra_venda_pre_ons.md).
 
-**Next step:** link the D+2 net-load forecast to the estimated spot price and test whether it anticipates price moves. A second market module for **Ontario (IESO)** is planned with the same architecture.
+**Next step:** the D+2 net-load → spot price link is now implemented in [docs/research/sinal_compra_venda_pre_ons.md](docs/research/sinal_compra_venda_pre_ons.md); the next step for Brazil is separating basin hydrology onto the weekly PMO/DECOMP scale rather than mixing it day-over-day with net-load shocks. A second market module for **Ontario (IESO)** is planned with the same architecture.
 
 ---
 *Data: ONS (open data), CPTEC/INPE (MERGE), NOAA (GFS), INMET, ECMWF Open Data (CC-BY-4.0) and Open-Meteo (CC-BY 4.0).*
